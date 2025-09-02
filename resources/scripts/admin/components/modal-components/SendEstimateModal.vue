@@ -35,13 +35,23 @@
             required
             :error="v$.to.$error && v$.to.$errors[0].$message"
           >
-            <BaseInput
-              v-model="estimateMailForm.to"
-              type="text"
-              :invalid="v$.to.$error"
-              @input="v$.to.$touch()"
-            />
+            <div class="flex items-center gap-2">
+              <BaseInput
+                v-model="estimateMailForm.to"
+                type="text"
+                :invalid="v$.to.$error"
+                @input="v$.to.$touch()"
+                class="flex-1"
+              />
+              <BaseIcon
+                :name="showCcBcc ? 'ChevronUpIcon' : 'ChevronDownIcon'"
+                class="h-5 w-5 text-gray-500 cursor-pointer"
+                @click="showCcBcc = !showCcBcc"
+                title="CC/BCC"
+              />
+            </div>
           </BaseInputGroup>
+          <div v-if="showCcBcc" class="space-y-4 mt-2">
           <BaseInputGroup
             :label="$t('general.cc')"
             :error="v$.cc && v$.cc.$error && v$.cc.$errors[0].$message"
@@ -66,6 +76,7 @@
               placeholder="Optional: BCC recipient"
             />
           </BaseInputGroup>
+          </div>
           <BaseInputGroup
             :label="$t('general.subject')"
             required
@@ -177,6 +188,7 @@ const { t } = useI18n()
 const isLoading = ref(false)
 const templateUrl = ref('')
 const isPreview = ref(false)
+const showCcBcc = ref(false)
 
 const estimateMailFields = ref([
   'customer',
